@@ -1,0 +1,27 @@
+<?php
+// Name: Agbley Dennis Kwaku
+// Student ID: 22453196
+// Question 3: Polymorphism
+declare(strict_types=1);
+
+require __DIR__ . '/payments.php';
+
+$methods = [
+    new MobileMoney(Network::MTN, '0551237823'),
+    new CardPayment('4111111111111234'),
+    new CashPayment(),
+    new BankTransfer('GCB Bank'),
+];
+
+$totalFees = 0.0;
+foreach ($methods as $method) {
+    echo checkout($method, 200), "\n";
+    $totalFees += $method->getFee(200);
+}
+printf("Total fees: GHS %.2f\n\n", $totalFees);
+
+try {
+    new MobileMoney(Network::Telecel, '12345');
+} catch (InvalidArgumentException $e) {
+    echo "Caught: {$e->getMessage()}\n";
+}
